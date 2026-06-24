@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body %}
+
+<div class="container my-5">
+    <div class="row shadow p-4 bg-white rounded">
+
+        <!-- IMAGE SECTION -->
+        <div class="col-md-4 d-flex justify-content-center align-items-start">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}"
+                     class="img-fluid rounded shadow"
+                     style="max-height: 400px; object-fit: contain;">
+            {% else %}
+                <img src="https://via.placeholder.com/300x400?text=No+Image"
+                     class="img-fluid rounded shadow"
+                     style="max-height: 400px; object-fit: contain;">
+            {% endif %}
+        </div>
+
+        <!-- DETAILS SECTION -->
+        <div class="col-md-8">
+            <h3 class="text-success">{{ book.title }}</h3>
+
+            <h6 class="text-muted">Author: {{ book.author }}</h6>
+
+            <hr>
+
+            <p>
+                <b>Description:</b><br>
+                {{ book.description }}
+            </p>
+
+            <p>
+                <b>Language:</b> {{ book.language }} <br>
+                <b>Published:</b> {{ book.publish_date }}
+            </p>
+
+            <h4 class="text-success mt-3">Price</h4>
+
+            <p>
+                <del>₹{{ book.original_price }}</del>
+                <strong class="text-danger fs-4">₹{{ book.price }}</strong>
+            </p>
+
+            <a href="{% url 'addtocart' book.id %}" class="btn btn-success px-4">
+                Add To Cart
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
